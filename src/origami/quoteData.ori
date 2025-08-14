@@ -1,0 +1,18 @@
+// Data pipeline that transforms Readwise data into a form that's ready for
+// template rendering. For legibility, this uses a `→` pipeline operator that
+// applies a series of functions to the data. A pipeline operator has been
+// proposed for JavaScript but it's unclear when that might happen, if ever.
+
+// Map each quote in the CSV to a quote data object. This reuses the site's
+// existing JS code from /bin/enrichers/quotes.js, but cuts out the half of the
+// code dedicated to reading, looping, and writing.
+Tree.map(to-process/readwise-data.csv, processQuote.js)
+
+// Hide quotes that aren't ready to be published
+→ (quotes) => Tree.filter(quotes, (quote) => quote.publish)
+
+// Sort by date
+→ (quotes) => Tree.sort(quotes, (quote) => quote.date)
+
+// Reverse for latest first
+→ Tree.reverse

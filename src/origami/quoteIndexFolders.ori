@@ -1,0 +1,9 @@
+// Set of folders for quote indexes
+(quotes) =>
+  // Group the quotes into sets of 10
+  Tree.paginate(quotes, 10)
+  
+  // For each numbered quote set, create a folder with an index page
+  → (quoteSets) => Tree.map(quoteSets, (quoteSet) => {
+      index.html: quoteIndexPage.ori(quoteSet)
+    })

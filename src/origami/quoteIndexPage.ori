@@ -1,0 +1,22 @@
+// A page for a set of quotes
+(quoteSet) => page.ori({
+  title: "quotes",
+  _body: Tree.indent`
+    <ul>
+      ${ Tree.map(quoteSet.items, (quote) => Tree.indent`
+        <li>
+          <a href="/resources/quotes/${ quote.sourceSlug }/${ quote.slug }">${ quote.title }</a>
+          <hr/>
+          <small>${ lib/filters.js/dateToFormat(quote.date, "DDD") }</small>
+        </li>
+      `) }
+    </ul>
+    <nav>
+      <p>
+        Viewing page ${ quoteSet.pageNumber } of ${ quoteSet.pageCount },
+        ${ quoteSet.previousPage ? `<a href="/resources/quotes/${ quoteSet.previousPage }/">Previous Page</a>` : "" }
+        ${ quoteSet.nextPage ? `<a href="/resources/quotes/${ quoteSet.nextPage }/">Next Page</a>` : "" }
+      </p>
+    </nav>
+  `
+})

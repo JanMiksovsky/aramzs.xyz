@@ -1,0 +1,19 @@
+// Base page template for all pages
+(page) => Tree.indent`
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>${ page.title }</title>
+    </head>
+    <body>
+      <main>
+        ${ page._body }
+      </main>
+      <nav>
+        <a href="/resources/quotes">Quotes</a>
+      </nav>
+    </body>
+  </html>
+`

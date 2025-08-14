@@ -1,0 +1,19 @@
+// Set of folders for individual quotes. The subfolders will be the quote
+// sources; within that there's a folder for each quote, which in turn contains
+// an index.html with the quote.
+(quotes) =>
+  // Group quote objects by source
+  Tree.group(quotes, (quote) => quote.sourceSlug)
+
+  // Create a virtual folder for each source
+  → (sources) => Tree.map(
+      sources, 
+      (quotesForSource) => Tree.map(quotesForSource, {
+        // The folder name for the quote is the quote slug
+        key: (quote) => quote.slug,
+        // Each quote gets mapped to a folder with a quote page
+        value: (quote) => {
+          index.html: quotePage.ori(quote)
+        }
+      })
+    )

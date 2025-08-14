@@ -1,0 +1,20 @@
+// Overall site structure
+{
+  resources: {
+    // For this experiment, we're just generating /resources/quotes. That area
+    // renders the quote data objects in two different ways.
+    quotes: {
+      // Folders for individual quotes (keys are source slugs)
+      ...quoteFolders.ori(quoteData.ori),
+
+      // Folders for indexes (keys are page numbers)
+      (indexFolders): quoteIndexFolders.ori(quoteData.ori),
+
+      // Include all the indexes
+      ...indexFolders,
+
+      // and reuse the first index as the top-level index page
+      index.html: indexFolders/1/index.html
+    }
+  }
+}

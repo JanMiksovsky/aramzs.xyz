@@ -1,0 +1,19 @@
+// A page for a single quote
+(quote) => page.ori({
+  title: quote.blockquote,
+  _body: Tree.indent`
+    <div>
+      <small><span>Resource</span></small>
+      <h1><em>${ quote.sourceTitle }</em> ${ quote.annotationType }</h1>
+      <h2>
+        posted on
+        <time datetime="2025-04-13T18:22:21.000Z">April 13, 2025</time>
+      </h2>
+    </div>  
+    <blockquote>
+      <p><em>“${ quote.blockquote }”</em><br>
+          — ${ quote.cite.name }
+      </p>
+    </blockquote>
+  `
+})
